@@ -1,10 +1,12 @@
 import ScanHeading from "./ScanHeading";
 import { experience } from "../data";
+import { SectionRosette } from "./Guilloche";
 
 
 export default function About() {
   return (
     <section className="about" id="about" aria-labelledby="about-title">
+      <SectionRosette side="left" />
       <figure className="about-photo">
         <img src="img/headshot.jpg" alt="Grevaan Singh in a black suit and tie" width={960} height={1200} loading="lazy" />
       </figure>

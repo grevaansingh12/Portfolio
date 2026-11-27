@@ -1,6 +1,6 @@
 import ScanHeading from "./ScanHeading";
 import { certs, type Cert } from "../data";
-import { Rosette } from "./Guilloche";
+import { Rosette, SectionRosette } from "./Guilloche";
 
 // Full guilloche seals are reserved for industry certifications; courses and programs get a plain ring.
 function SealList({ items, plain = false }: { items: Cert[]; plain?: boolean }) {
@@ -26,6 +26,7 @@ function SealList({ items, plain = false }: { items: Cert[]; plain?: boolean }) 
 export default function Certs() {
   return (
     <section className="certs" id="certs" aria-labelledby="certs-title">
+      <SectionRosette side="right" />
       <div className="section-head">
         <ScanHeading id="certs-title">Credentials</ScanHeading>
         <p className="section-sub">Industry certifications first, then the courses, job simulations and programs I've completed.</p>

@@ -1596,3 +1596,63 @@ h2[tabindex="-1"]:focus-visible {
     margin-left: 10%;
   }
 }
+
+/* ---------- Security-paper ground ----------
+   Faint cheque line work printed on the light pages, plus one large rosette bleeding off the edge of
+   About and Credentials. Both sit under the content and never cross a text-contrast threshold. */
+#page {
+  position: relative;
+}
+.paper-texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  color: rgba(30, 86, 240, 0.055);
+  pointer-events: none;
+}
+.about,
+.certs {
+  position: relative;
+  overflow-x: clip;
+}
+.about > :not(.section-rosette),
+.certs > :not(.section-rosette) {
+  position: relative;
+  z-index: 1;
+}
+.section-rosette {
+  position: absolute;
+  width: min(60vw, 620px);
+  aspect-ratio: 1;
+  color: rgba(30, 86, 240, 0.085);
+  pointer-events: none;
+}
+.section-rosette svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* About: behind the photo, bleeding off the left edge. */
+.section-rosette.is-left {
+  left: -20vw;
+  top: 4vh;
+}
+/* Credentials: the open space to the right of the heading. */
+.section-rosette.is-right {
+  right: -14vw;
+  top: 2vh;
+}
+@media (max-width: 900px) {
+  .section-rosette {
+    width: 92vw;
+    opacity: 0.7;
+  }
+  .section-rosette.is-right {
+    right: -48vw;
+  }
+  .section-rosette.is-left {
+    left: -52vw;
+  }
+}

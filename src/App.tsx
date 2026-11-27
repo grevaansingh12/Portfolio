@@ -11,6 +11,7 @@ import Leadership from "./components/Leadership";
 import Certs from "./components/Certs";
 import Footer from "./components/Footer";
 import Dock from "./components/Dock";
+import { PaperTexture } from "./components/Guilloche";
 import type { BadgeTextures } from "./components/BadgeScene";
 import { drawBadgeBack, drawBadgeFront, drawStrap } from "./lib/badgeArt";
 import { projects } from "./data";
@@ -258,6 +259,7 @@ export default function App() {
         Skip to content
       </a>
       <div id="page" inert={introOn ? true : undefined}>
+        <PaperTexture />
         {route.name === "home" ? (
           <>
             <Hero
