@@ -742,9 +742,9 @@ h2[tabindex="-1"]:focus-visible {
 }
 .tl-logo {
   display: block;
-  height: 40px;
+  height: 52px;
   width: auto;
-  max-width: 100px;
+  max-width: 110px;
   object-fit: contain;
 }
 .tl-when {
@@ -789,7 +789,7 @@ h2[tabindex="-1"]:focus-visible {
 }
 .fact-logo {
   flex: none;
-  height: 36px;
+  height: 46px;
   width: auto;
 }
 
@@ -1522,8 +1522,8 @@ h2[tabindex="-1"]:focus-visible {
     gap: 12px;
   }
   .tl-logo {
-    height: 28px;
-    max-width: 110px;
+    height: 36px;
+    max-width: 120px;
   }
   .deck {
     height: 560px;
