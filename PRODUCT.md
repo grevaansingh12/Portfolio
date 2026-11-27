@@ -36,7 +36,7 @@ References: Yujin's Framer portfolio (stacked 3D photo cards, sky-blue footer wi
 - **Theme:** light with dark moments. Mostly a cool light ground; the work section turns dark on scroll.
 - **Accent:** sky / electric blue.
 - **Intro:** badge scan → "access granted" (about 2 seconds, skippable, once per session).
-- **Extras:** dotted flow-trail cursor footer (this is the "flowing water"), stacked 3D project cards that zoom into the project page, leadership card carousel (Grevaan will send photos; placeholders until then), certifications badge grid.
+- **Extras:** dotted flow-trail cursor footer (this is the "flowing water"), stacked 3D project cards that zoom into the project page, leadership card carousel with Grevaan's event photos, certifications badge grid.
 - **Tone:** professional with a bit of personal (soccer, snowboarding, food) and a friendly sign-off.
 - **Contact:** email, LinkedIn and GitHub only. No phone number on the public site.
 
@@ -56,7 +56,8 @@ References: Yujin's Framer portfolio (stacked 3D photo cards, sky-blue footer wi
 - Live app with real screenshots: Breach Cost Forecast (`public/img/bcc-*.webp`), its repo and case-study notes (project doc `claude/app-09-breach-cost-forecast.md`).
 - Headshot supplied by Grevaan (`public/img/headshot*.jpg`).
 - Résumé and LinkedIn facts (project files). A public résumé copy with the phone number removed: `public/Grevaan-Singh-Resume.pdf`.
-- **Absent, never fabricate:** leadership photos (placeholders until Grevaan sends them), testimonials or references, employer endorsements, results for in-progress apps and full-colour badges for credentials not yet earned (Security+ stays greyed out until it is passed). Logos supplied by Grevaan for his employers, clubs and issuers are shown small, beside the organisation names.
+- Leadership event photos supplied by Grevaan (`public/img/leadership/*.webp`, metadata stripped): club presentation (President), club members beside a Cynomi banner (Cyber Analyst), Delta Sigma Pi info session (SVP), and the top-left panel of the networking collage with the host's watermark removed (Grant Thornton Empower).
+- **Absent, never fabricate:** testimonials or references, employer endorsements, results for in-progress apps and full-colour badges for credentials not yet earned (Security+ stays greyed out until it is passed). Logos supplied by Grevaan for his employers, clubs and issuers are shown small, beside the organisation names.
 
 ## Accessibility & Inclusion
 **WCAG 2.2 AA (confirmed).** Contrast, keyboard access, visible focus, reduced-motion support and text alternatives for every 3D or canvas effect.

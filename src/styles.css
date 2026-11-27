@@ -905,6 +905,14 @@ h2[tabindex="-1"]:focus-visible {
   color: var(--blue);
   overflow: hidden;
 }
+.deck-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+}
 .deck-initials {
   position: relative;
   font-family: var(--display);
@@ -1526,12 +1534,15 @@ h2[tabindex="-1"]:focus-visible {
     max-width: 120px;
   }
   .deck {
-    height: 560px;
+    height: 690px;
     margin-top: 70px;
   }
   .deck-card {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 120px minmax(0, 1fr);
+    grid-template-rows: 180px minmax(0, 1fr);
+  }
+  .deck-photo img {
+    object-position: var(--pos-m, 50% 30%);
   }
   .deck-card[data-pos="1"] {
     transform: translate3d(14px, -18px, 0) rotate(1.5deg) scale(0.96);

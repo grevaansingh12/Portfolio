@@ -1,6 +1,6 @@
 import ScanHeading from "./ScanHeading";
 // A deck of leadership cards. The front card flips to the back of the deck on "Next".
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, ImageIcon } from "lucide-react";
 import { leadership } from "../data";
 
@@ -32,10 +32,23 @@ export default function Leadership() {
                 inert={pos !== 0 ? true : undefined}
               >
                 <div className="deck-photo">
-                  <span className="deck-initials">{r.initials}</span>
-                  <span className="deck-photo-note">
-                    <ImageIcon size={14} aria-hidden="true" /> Photo coming soon
-                  </span>
+                  {r.photo ? (
+                    <img
+                      src={r.photo.src}
+                      width={r.photo.w}
+                      height={r.photo.h}
+                      alt={r.photo.alt}
+                      loading="lazy"
+                      style={{ "--pos": r.photo.pos, "--pos-m": r.photo.posMobile } as CSSProperties}
+                    />
+                  ) : (
+                    <>
+                      <span className="deck-initials">{r.initials}</span>
+                      <span className="deck-photo-note">
+                        <ImageIcon size={14} aria-hidden="true" /> Photo coming soon
+                      </span>
+                    </>
+                  )}
                 </div>
                 <div className="deck-body">
                   <p className="deck-when">{r.when}</p>

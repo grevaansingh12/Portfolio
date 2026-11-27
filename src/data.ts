@@ -118,6 +118,8 @@ export type Role = {
   points: string[];
   initials: string;
   logo: Logo;
+  /** Event photo. pos frames Grevaan in the tall desktop slot, posMobile in the short phone strip. */
+  photo?: { src: string; w: number; h: number; alt: string; pos: string; posMobile: string };
 };
 
 export const leadership: Role[] = [
@@ -125,6 +127,14 @@ export const leadership: Role[] = [
     title: "President",
     org: "Bentley Cybersecurity Club",
     logo: logos.bcc,
+    photo: {
+      src: "img/leadership/president.webp",
+      w: 1100,
+      h: 733,
+      alt: "Grevaan presenting the Bentley Cybersecurity Club's mission to members",
+      pos: "60% 50%",
+      posMobile: "50% 28%",
+    },
     when: "Sep 2025 – Aug 2026",
     initials: "CC",
     points: [
@@ -137,6 +147,14 @@ export const leadership: Role[] = [
     title: "Cyber Analyst",
     org: "Bentley Cybersecurity Club",
     logo: logos.bcc,
+    photo: {
+      src: "img/leadership/cyber-analyst.webp",
+      w: 825,
+      h: 1100,
+      alt: "Grevaan with fellow Bentley Cybersecurity Club members beside a Cynomi banner",
+      pos: "15% 50%",
+      posMobile: "50% 29%",
+    },
     when: "Jan – Aug 2025",
     initials: "CA",
     points: [
@@ -149,6 +167,14 @@ export const leadership: Role[] = [
     title: "Senior Vice President",
     org: "Delta Sigma Pi, Lambda Tau chapter",
     logo: logos.dsp,
+    photo: {
+      src: "img/leadership/dsp-svp.webp",
+      w: 1100,
+      h: 733,
+      alt: "Grevaan speaking to a crowd of students at Delta Sigma Pi's info session",
+      pos: "76% 50%",
+      posMobile: "50% 0%",
+    },
     when: "Apr – Nov 2025",
     initials: "ΔΣΠ",
     points: [
@@ -161,6 +187,14 @@ export const leadership: Role[] = [
     title: "Empower Program Mentee",
     org: "Grant Thornton",
     logo: logos.grantThornton,
+    photo: {
+      src: "img/leadership/gt-empower.webp",
+      w: 733,
+      h: 568,
+      alt: "Grevaan, in a red tie, with other students at a networking event",
+      pos: "63% 50%",
+      posMobile: "50% 0%",
+    },
     when: "May – Jun 2025",
     initials: "GT",
     points: [
