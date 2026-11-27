@@ -40,10 +40,7 @@ export default function Leadership() {
                 <div className="deck-body">
                   <p className="deck-when">{r.when}</p>
                   <h3>{r.title}</h3>
-                  <p className="deck-org">
-                    <img className="org-logo" src={r.logo.src} width={r.logo.w} height={r.logo.h} alt="" loading="lazy" />
-                    {r.org}
-                  </p>
+                  <p className="deck-org">{r.org}</p>
                   <ul>
                     {r.points.map((pt) => (
                       <li key={pt}>{pt}</li>
@@ -58,8 +55,11 @@ export default function Leadership() {
           {leadership.map((r, i) => (
             <li key={r.title + r.org}>
               <button aria-current={i === front ? "true" : undefined} onClick={() => setFront(i)}>
-                <span className="deck-index-title">{r.title}</span>
-                <span className="deck-index-org">{r.org}</span>
+                <img className="deck-index-logo" src={r.logo.src} width={r.logo.w} height={r.logo.h} alt="" loading="lazy" />
+                <span className="deck-index-text">
+                  <span className="deck-index-title">{r.title}</span>
+                  <span className="deck-index-org">{r.org}</span>
+                </span>
               </button>
             </li>
           ))}

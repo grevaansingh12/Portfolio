@@ -734,16 +734,18 @@ h2[tabindex="-1"]:focus-visible {
 .tl-side {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
   gap: 12px;
 }
 .tl-logo {
   display: block;
   height: 40px;
   width: auto;
-  max-width: 120px;
+  max-width: 100px;
   object-fit: contain;
-  object-position: left center;
 }
 .tl-when {
   color: var(--muted);
@@ -769,7 +771,7 @@ h2[tabindex="-1"]:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px 40px;
-  margin: 48px 0 0;
+  margin: 0;
   padding-top: 32px;
   border-top: 1px solid var(--line);
 }
@@ -782,7 +784,7 @@ h2[tabindex="-1"]:focus-visible {
 }
 .fact-with-logo {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
 }
 .fact-logo {
@@ -798,7 +800,7 @@ h2[tabindex="-1"]:focus-visible {
 }
 .deck-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 330px);
   grid-template-areas: "deck index" "controls index";
   column-gap: clamp(32px, 5vw, 80px);
   max-width: 1240px;
@@ -822,7 +824,8 @@ h2[tabindex="-1"]:focus-visible {
 }
 .deck-index button {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 14px;
   width: 100%;
   min-height: 64px;
   padding: 12px 0 12px 16px;
@@ -841,6 +844,17 @@ h2[tabindex="-1"]:focus-visible {
 .deck-index button[aria-current="true"] {
   color: var(--ink);
   background: #e9f1ff;
+}
+.deck-index-logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.deck-index-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 .deck-index-title {
   font-weight: 600;
@@ -925,17 +939,9 @@ h2[tabindex="-1"]:focus-visible {
   line-height: 1.05;
 }
 .deck-org {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin-top: 6px;
   color: var(--blue);
   font-weight: 600;
-}
-.org-logo {
-  flex: none;
-  height: 34px;
-  width: auto;
 }
 .deck-body ul {
   margin: 22px 0 0;
@@ -1002,6 +1008,13 @@ h2[tabindex="-1"]:focus-visible {
   width: auto;
   height: auto;
   object-fit: contain;
+}
+/* Industry certifications get a slightly larger slot than courses and programs. */
+.seal-item:not(.is-plain) .seal {
+  height: 68px;
+}
+.seal-item:not(.is-plain) .seal img {
+  max-height: 68px;
 }
 /* Not earned yet: the badge stays greyed out until the exam is passed. */
 .seal-item.is-pending .seal img {
