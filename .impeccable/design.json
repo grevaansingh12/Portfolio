@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T22:30:00Z",
+  "title": "Design System: Grevaan Singh Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "security-blue": { "role": "primary", "displayName": "Security Blue", "tonalRamp": ["#E9F1FF", "#8EC8FF", "#1E56F0", "#1440C4", "#0B2A85"] },
+      "sky": { "role": "secondary", "displayName": "Sky Signal" },
+      "card-stock": { "role": "neutral", "displayName": "Card Stock" },
+      "night": { "role": "neutral", "displayName": "Night Stage" },
+      "chip-gold": { "role": "tertiary", "displayName": "Chip Gold" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Name and closing headline only." },
+      "section": { "displayName": "Section", "purpose": "Section headings revealed by the scan line." }
+    },
+    "shadows": [
+      { "name": "object", "value": "0 30px 60px -28px rgba(0,0,0,0.9)", "purpose": "Screenshots on the night stage." },
+      { "name": "card", "value": "0 30px 60px -36px rgba(11,18,34,0.45)", "purpose": "Deck cards and photos on card stock." },
+      { "name": "button-primary", "value": "0 10px 24px -10px rgba(30,86,240,0.7)", "purpose": "Primary button lift." },
+      { "name": "scan-glow", "value": "0 0 16px 3px rgba(142,200,255,0.7)", "purpose": "The scan line." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Every resting transition." },
+      { "name": "scan", "value": "1.2s expo.out", "purpose": "Section heading reveal." },
+      { "name": "zoom", "value": "0.8s expo.inOut", "purpose": "Project screenshot to full screen." },
+      { "name": "intro", "value": "about 2.8s total", "purpose": "Badge taps reader, scan, access granted, shutter lifts." }
+    ],
+    "breakpoints": [{ "name": "stacked", "value": "900px" }]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per view.",
+      "html": "<button class=\"ds-btn-primary\">See the work</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border:0;border-radius:14px;background:#1E56F0;color:#fff;font-weight:600;font-size:1rem;box-shadow:0 10px 24px -10px rgba(30,86,240,.7);transition:background-color .25s,transform .25s cubic-bezier(.16,1,.3,1);cursor:pointer}.ds-btn-primary:hover{background:#1440C4;transform:translateY(-1px)}.ds-btn-primary:focus-visible{outline:3px solid #8EC8FF;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Résumé and secondary links on card stock.",
+      "html": "<button class=\"ds-btn-secondary\">Résumé (PDF)</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border:1.5px solid rgba(11,18,34,.22);border-radius:14px;background:transparent;color:#0B1222;font-weight:600;cursor:pointer;transition:border-color .25s}.ds-btn-secondary:hover{border-color:#0B1222}.ds-btn-secondary:focus-visible{outline:3px solid #8EC8FF;outline-offset:3px}"
+    },
+    {
+      "name": "Dock",
+      "kind": "nav",
+      "refersTo": "dock",
+      "description": "The only navigation, floating bottom center.",
+      "html": "<nav class=\"ds-dock\"><button>Work</button><button>About</button><button>Contact</button></nav>",
+      "css": ".ds-dock{display:inline-flex;gap:2px;padding:7px;background:rgba(11,18,34,.94);border:1px solid rgba(232,238,248,.1);border-radius:20px}.ds-dock button{min-width:44px;height:44px;padding:0 10px;border:0;border-radius:13px;background:transparent;color:#cfd9ea;cursor:pointer}.ds-dock button:hover,.ds-dock button:focus-visible{background:rgba(232,238,248,.1);color:#fff}"
+    },
+    {
+      "name": "Tag on night",
+      "kind": "chip",
+      "refersTo": "tag-on-night",
+      "description": "Project topics on the dark stage.",
+      "html": "<span class=\"ds-tag\">Cyber risk</span>",
+      "css": ".ds-tag{display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid rgba(232,238,248,.2);font-size:.88rem;color:#A3B1CA;background:#070B16}"
+    },
+    {
+      "name": "Certification seal",
+      "kind": "custom",
+      "description": "Guilloche rosette around a white disc carrying issuer initials.",
+      "html": "<span class=\"ds-seal\"><span>AX</span></span>",
+      "css": ".ds-seal{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(30,86,240,.5) 0 1px,transparent 1px 6px)}.ds-seal span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #1E56F0;color:#1E56F0;font-weight:800}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Analyst's Credential",
+    "overview": "Security printing as a visual world: card stock, blue security ink, guilloche line work, one chip and one foil. Light page with a single night stage for the work. Spectacle opens, substance closes.",
+    "keyCharacteristics": ["3D badge on a physics lanyard", "Scan-line reveals", "Light-to-night stage", "Perspective screenshot stacks that zoom open", "Dotted flow trail in the sky-blue footer"],
+    "rules": [
+      { "name": "The One Ink Rule", "body": "Blue is the only chromatic ink; gold and foil appear once each, on the badge.", "section": "colors" },
+      { "name": "The Stage Rule", "body": "One fixed stage background tweens between card stock and night; sections stay transparent.", "section": "colors" }
+    ],
+    "dos": ["Draw security-print patterns as blue line work.", "Keep case-study pages calm and readable.", "Honor reduced motion everywhere."],
+    "donts": ["No hacker clichés.", "No stock photos, gradient text, glass or eyebrow labels.", "No real organization logos."]
+  }
+}
