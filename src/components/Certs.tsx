@@ -1,16 +1,15 @@
 import ScanHeading from "./ScanHeading";
 import { certs, type Cert } from "../data";
-import { Rosette, SectionRosette } from "./Guilloche";
+import { SectionRosette } from "./Guilloche";
 
-// Full guilloche seals are reserved for industry certifications; courses and programs get a plain ring.
+// Each credential shows its issuer's logo; an in-progress certification is shown greyed out until it is earned.
 function SealList({ items, plain = false }: { items: Cert[]; plain?: boolean }) {
   return (
     <ul className="seal-grid">
       {items.map((c) => (
         <li key={c.name} className={`seal-item ${c.inProgress ? "is-pending" : ""} ${plain ? "is-plain" : ""}`}>
           <span className="seal" aria-hidden="true">
-            {!plain && <Rosette className="seal-rosette" size={240} layers={4} R={84} r={30} />}
-            <span className="seal-mark">{c.mark}</span>
+            <img src={c.logo.src} width={c.logo.w} height={c.logo.h} alt="" loading="lazy" />
           </span>
           <span className="seal-text">
             <span className="seal-name">{c.name}</span>

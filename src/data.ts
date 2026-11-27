@@ -59,9 +59,33 @@ export const projects: Project[] = [
   },
 ];
 
+export type Logo = { src: string; w: number; h: number };
+
+// Organisation logos, backgrounds removed, shown small beside the organisation's name.
+export const logos = {
+  alteryx: { src: "img/logos/alteryx.webp", w: 118, h: 120 },
+  bae: { src: "img/logos/bae.webp", w: 773, h: 120 },
+  bcc: { src: "img/logos/bcc.webp", w: 124, h: 120 },
+  bentley: { src: "img/logos/bentley.webp", w: 82, h: 120 },
+  bloomberg: { src: "img/logos/bloomberg.webp", w: 120, h: 120 },
+  cisco: { src: "img/logos/cisco.webp", w: 227, h: 120 },
+  comptia: { src: "img/logos/comptia-secplus.webp", w: 144, h: 120 },
+  deloitte: { src: "img/logos/deloitte.webp", w: 632, h: 120 },
+  dsp: { src: "img/logos/dsp.webp", w: 120, h: 120 },
+  ecCouncil: { src: "img/logos/ec-council.webp", w: 538, h: 107 },
+  ey: { src: "img/logos/ey.webp", w: 118, h: 120 },
+  github: { src: "img/logos/github.webp", w: 123, h: 120 },
+  goldman: { src: "img/logos/goldman-sachs.webp", w: 286, h: 120 },
+  grantThornton: { src: "img/logos/grant-thornton.webp", w: 122, h: 120 },
+  hacienda: { src: "img/logos/hacienda.webp", w: 187, h: 120 },
+  jrba: { src: "img/logos/jrba.webp", w: 120, h: 120 },
+  linkedin: { src: "img/logos/linkedin.webp", w: 119, h: 120 },
+} satisfies Record<string, Logo>;
+
 export const experience = [
   {
     org: "BAE Systems",
+    logo: logos.bae,
     role: "Finance Intern, Independent Cost Evaluation team",
     when: "Jun – Aug 2026",
     where: "Nashua, NH",
@@ -70,6 +94,7 @@ export const experience = [
   },
   {
     org: "La Hacienda Del Rio",
+    logo: logos.hacienda,
     role: "Financial Analyst",
     when: "2022 – present",
     where: "Nashua, NH",
@@ -78,6 +103,7 @@ export const experience = [
   },
   {
     org: "JRBA Services",
+    logo: logos.jrba,
     role: "Assistant Financial Analyst",
     when: "May – Sep 2024",
     where: "Remote",
@@ -91,12 +117,14 @@ export type Role = {
   when: string;
   points: string[];
   initials: string;
+  logo: Logo;
 };
 
 export const leadership: Role[] = [
   {
     title: "President",
     org: "Bentley Cybersecurity Club",
+    logo: logos.bcc,
     when: "Sep 2025 – Aug 2026",
     initials: "CC",
     points: [
@@ -108,6 +136,7 @@ export const leadership: Role[] = [
   {
     title: "Cyber Analyst",
     org: "Bentley Cybersecurity Club",
+    logo: logos.bcc,
     when: "Jan – Aug 2025",
     initials: "CA",
     points: [
@@ -119,6 +148,7 @@ export const leadership: Role[] = [
   {
     title: "Senior Vice President",
     org: "Delta Sigma Pi, Lambda Tau chapter",
+    logo: logos.dsp,
     when: "Apr – Nov 2025",
     initials: "ΔΣΠ",
     points: [
@@ -130,6 +160,7 @@ export const leadership: Role[] = [
   {
     title: "Empower Program Mentee",
     org: "Grant Thornton",
+    logo: logos.grantThornton,
     when: "May – Jun 2025",
     initials: "GT",
     points: [
@@ -144,17 +175,18 @@ export type Cert = {
   issuer: string;
   when: string;
   mark: string;
+  logo: Logo;
   inProgress?: boolean;
   kind: "cert" | "course" | "program";
 };
 
 export const certs: Cert[] = [
-  { kind: "cert", name: "Security+ (SY0-701)", issuer: "CompTIA", when: "In progress", mark: "S+", inProgress: true },
-  { kind: "cert", name: "Designer Core", issuer: "Alteryx", when: "Oct 2025", mark: "AX" },
-  { kind: "course", name: "Introduction to Cybersecurity", issuer: "Cisco", when: "May 2025", mark: "CI" },
-  { kind: "course", name: "Cybersecurity for Business", issuer: "EC-Council", when: "Oct 2024", mark: "EC" },
-  { kind: "course", name: "Market Concepts, Finance Fundamentals & ESG", issuer: "Bloomberg", when: "Jan 2025", mark: "BMC" },
-  { kind: "program", name: "Cyber Job Simulation", issuer: "Deloitte Australia · Forage", when: "Jun 2025", mark: "DL" },
-  { kind: "program", name: "Internal Audit Job Simulation", issuer: "Goldman Sachs · Forage", when: "Jun 2025", mark: "IA" },
-  { kind: "program", name: "Expedition EY, Advanced", issuer: "EY", when: "Feb – May 2025", mark: "EY" },
+  { kind: "cert", name: "Security+ (SY0-701)", issuer: "CompTIA", when: "In progress", mark: "S+", logo: logos.comptia, inProgress: true },
+  { kind: "cert", name: "Designer Core", issuer: "Alteryx", when: "Oct 2025", mark: "AX", logo: logos.alteryx },
+  { kind: "course", name: "Introduction to Cybersecurity", issuer: "Cisco", when: "May 2025", mark: "CI", logo: logos.cisco },
+  { kind: "course", name: "Cybersecurity for Business", issuer: "EC-Council", when: "Oct 2024", mark: "EC", logo: logos.ecCouncil },
+  { kind: "course", name: "Market Concepts, Finance Fundamentals & ESG", issuer: "Bloomberg", when: "Jan 2025", mark: "BMC", logo: logos.bloomberg },
+  { kind: "program", name: "Cyber Job Simulation", issuer: "Deloitte Australia · Forage", when: "Jun 2025", mark: "DL", logo: logos.deloitte },
+  { kind: "program", name: "Internal Audit Job Simulation", issuer: "Goldman Sachs · Forage", when: "Jun 2025", mark: "IA", logo: logos.goldman },
+  { kind: "program", name: "Expedition EY, Advanced", issuer: "EY", when: "Feb – May 2025", mark: "EY", logo: logos.ey },
 ];

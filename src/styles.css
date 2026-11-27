@@ -731,6 +731,20 @@ h2[tabindex="-1"]:focus-visible {
   padding: 24px 0;
   border-top: 1px solid var(--line);
 }
+.tl-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.tl-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  object-position: left center;
+}
 .tl-when {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -765,6 +779,16 @@ h2[tabindex="-1"]:focus-visible {
 }
 .about-facts dd {
   margin: 4px 0 0;
+}
+.fact-with-logo {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.fact-logo {
+  flex: none;
+  height: 36px;
+  width: auto;
 }
 
 /* ---------- Leadership deck ---------- */
@@ -901,9 +925,17 @@ h2[tabindex="-1"]:focus-visible {
   line-height: 1.05;
 }
 .deck-org {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-top: 6px;
   color: var(--blue);
   font-weight: 600;
+}
+.org-logo {
+  flex: none;
+  height: 34px;
+  width: auto;
 }
 .deck-body ul {
   margin: 22px 0 0;
@@ -956,44 +988,25 @@ h2[tabindex="-1"]:focus-visible {
   align-items: center;
   gap: 18px;
 }
+/* Issuer logos sit in a fixed slot so the names line up, whatever the logo's shape. */
 .seal {
-  position: relative;
   flex: none;
   width: 92px;
-  height: 92px;
+  height: 52px;
   display: grid;
   place-items: center;
 }
-.seal-rosette {
-  position: absolute;
-  inset: 0;
-  color: rgba(30, 86, 240, 0.6);
+.seal img {
+  max-width: 92px;
+  max-height: 52px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
-.seal-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--white);
-  box-shadow: 0 0 0 1.5px var(--blue);
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 0.95rem;
-  color: var(--blue);
-}
-.seal-item.is-plain .seal-mark {
-  box-shadow: 0 0 0 1.5px rgba(30, 86, 240, 0.45);
-}
-.seal-item.is-pending .seal-rosette {
-  color: rgba(79, 92, 117, 0.35);
-}
-.seal-item.is-pending .seal-mark {
-  box-shadow: 0 0 0 1.5px var(--muted);
-  color: var(--muted);
-  outline: 1.5px dashed var(--muted);
-  outline-offset: 6px;
+/* Not earned yet: the badge stays greyed out until the exam is passed. */
+.seal-item.is-pending .seal img {
+  filter: grayscale(1);
+  opacity: 0.5;
 }
 .seal-text {
   display: flex;
@@ -1066,6 +1079,19 @@ h2[tabindex="-1"]:focus-visible {
   font-weight: 600;
   text-decoration: none;
   color: var(--ink);
+}
+.contact-logo {
+  width: 20px;
+  height: 20px;
+}
+/* GitHub's mark, tinted to the link colour so it matches the other icons. */
+.github-mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: url("/img/logos/github.webp") center / contain no-repeat;
+  mask: url("/img/logos/github.webp") center / contain no-repeat;
 }
 .contact-list a:hover {
   text-decoration: underline;
@@ -1475,6 +1501,16 @@ h2[tabindex="-1"]:focus-visible {
   .timeline li {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
+  }
+  .tl-side {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+  }
+  .tl-logo {
+    height: 28px;
+    max-width: 110px;
   }
   .deck {
     height: 560px;

@@ -199,8 +199,8 @@ Three screenshots stacked in perspective; the back sheets peek up and left, fan 
 ### Work paper (case-study header)
 A white sheet with a faint blue wave field, the case's facts as a definition grid (prepared by, date, scenario, method, basis, how it was built) and a microprint rule along its foot. It carries the security-printing world into the reading pages.
 
-### Certification seal
-A guilloche rosette around a white disc with the issuer's initials in display type. In-progress seals are grey with a dashed ring.
+### Organisation logos
+Each employer, club, school and credential issuer shows its own logo, background removed, at icon height beside its name: about 40px under the timeline date (28px beside it on phones), 36px for the Bentley shield, 34px on leadership cards, and a 92×52 slot in the credentials list so the names line up. Logos are decorative (`alt=""`) because the name is always written next to them. A certification that is still in progress shows its badge greyed out at half opacity until it is earned. In the contact list, LinkedIn keeps its own blue, and GitHub's mark takes the link colour.
 
 ## Do's and Don'ts
 
@@ -209,4 +209,5 @@ A guilloche rosette around a white disc with the issuer's initials in display ty
 - Do respect reduced motion: no intro, static badge, no scroll tweens, no trail.
 - Don't use green terminal text, code rain, padlocks or hooded figures.
 - Don't use stock photos, gradient text, glass panels or eyebrow labels.
-- Don't use real organizations' logos; seals carry initials only.
+- Don't show a credential's badge in full colour before it is earned.
+- Don't place a logo without its organisation's name beside it.

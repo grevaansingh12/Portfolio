@@ -40,7 +40,10 @@ export default function Leadership() {
                 <div className="deck-body">
                   <p className="deck-when">{r.when}</p>
                   <h3>{r.title}</h3>
-                  <p className="deck-org">{r.org}</p>
+                  <p className="deck-org">
+                    <img className="org-logo" src={r.logo.src} width={r.logo.w} height={r.logo.h} alt="" loading="lazy" />
+                    {r.org}
+                  </p>
                   <ul>
                     {r.points.map((pt) => (
                       <li key={pt}>{pt}</li>

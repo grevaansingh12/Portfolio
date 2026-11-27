@@ -1,5 +1,5 @@
 import ScanHeading from "./ScanHeading";
-import { experience } from "../data";
+import { experience, logos } from "../data";
 import { SectionRosette } from "./Guilloche";
 
 
@@ -21,7 +21,10 @@ export default function About() {
         <ol className="timeline" aria-label="Experience">
           {experience.map((x) => (
             <li key={x.org}>
-              <p className="tl-when">{x.when}</p>
+              <div className="tl-side">
+                <p className="tl-when">{x.when}</p>
+                <img className="tl-logo" src={x.logo.src} width={x.logo.w} height={x.logo.h} alt="" loading="lazy" />
+              </div>
               <div>
                 <h3>
                   {x.org} <span>· {x.role}</span>
@@ -35,7 +38,10 @@ export default function About() {
         <dl className="about-facts">
           <div>
             <dt>Education</dt>
-            <dd>Bentley University, B.S. Finance and Technology · 3.77 GPA · President's List ×4</dd>
+            <dd className="fact-with-logo">
+              <img className="fact-logo" src={logos.bentley.src} width={logos.bentley.w} height={logos.bentley.h} alt="" loading="lazy" />
+              <span>Bentley University, B.S. Finance and Technology · 3.77 GPA · President's List ×4</span>
+            </dd>
           </div>
           <div>
             <dt>Tools</dt>

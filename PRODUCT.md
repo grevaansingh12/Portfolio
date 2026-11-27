@@ -56,7 +56,7 @@ References: Yujin's Framer portfolio (stacked 3D photo cards, sky-blue footer wi
 - Live app with real screenshots: Breach Cost Forecast (`public/img/bcc-*.webp`), its repo and case-study notes (project doc `claude/app-09-breach-cost-forecast.md`).
 - Headshot supplied by Grevaan (`public/img/headshot*.jpg`).
 - Résumé and LinkedIn facts (project files). A public résumé copy with the phone number removed: `public/Grevaan-Singh-Resume.pdf`.
-- **Absent, never fabricate:** leadership photos (placeholders until Grevaan sends them), testimonials or references, employer endorsements, results for in-progress apps, certification logos (seals carry initials only).
+- **Absent, never fabricate:** leadership photos (placeholders until Grevaan sends them), testimonials or references, employer endorsements, results for in-progress apps and full-colour badges for credentials not yet earned (Security+ stays greyed out until it is passed). Logos supplied by Grevaan for his employers, clubs and issuers are shown small, beside the organisation names.
 
 ## Accessibility & Inclusion
 **WCAG 2.2 AA (confirmed).** Contrast, keyboard access, visible focus, reduced-motion support and text alternatives for every 3D or canvas effect.

@@ -1,7 +1,7 @@
 import { useRef, type PointerEvent } from "react";
-import { ArrowUpRight, FileText, GitBranch, Mail, UserRound } from "lucide-react";
+import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import FlowTrail from "./FlowTrail";
-import { person } from "../data";
+import { logos, person } from "../data";
 
 function scallopPath(cx: number, cy: number, r: number, bumps: number, depth: number) {
   let d = "";
@@ -72,12 +72,12 @@ export default function Footer({ reducedMotion }: { reducedMotion: boolean }) {
           </li>
           <li>
             <a href={person.linkedin} target="_blank" rel="noopener">
-              <UserRound size={20} aria-hidden="true" /> LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
+              <img className="contact-logo" src={logos.linkedin.src} width={logos.linkedin.w} height={logos.linkedin.h} alt="" /> LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
             <span className="sr-only"> (opens in a new tab)</span></a>
           </li>
           <li>
             <a href={person.github} target="_blank" rel="noopener">
-              <GitBranch size={20} aria-hidden="true" /> GitHub <ArrowUpRight size={16} aria-hidden="true" />
+              <span className="github-mark" aria-hidden="true" /> GitHub <ArrowUpRight size={16} aria-hidden="true" />
             <span className="sr-only"> (opens in a new tab)</span></a>
           </li>
           <li>
