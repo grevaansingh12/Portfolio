@@ -70,8 +70,55 @@ function PendingStack() {
 }
 
 
+function LiveProject({
+  project,
+  featured,
+  flip,
+  onOpen,
+}: {
+  project: Project;
+  featured: boolean;
+  flip: boolean;
+  onOpen: (slug: string, from: HTMLElement) => void;
+}) {
+  return (
+    <article className={`project${featured ? " project-featured" : " project-live"}${flip ? " project-flip" : ""}`}>
+      <Stack project={project} onOpen={onOpen} />
+      <div className="project-copy">
+        <p className="project-status is-live">
+          <span className="dot" aria-hidden="true" /> Live
+        </p>
+        <h3>{project.title}</h3>
+        <p className="project-line">{project.oneLiner}</p>
+        {project.proof && <p className="project-proof">{project.proof}</p>}
+        <ul className="tags" aria-label="Topics">
+          {project.tags.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <div className="project-actions">
+          <button
+            className="btn btn-light"
+            onClick={(e) => {
+              const img = (e.currentTarget.closest(".project") as HTMLElement).querySelector(".sheet-0 img") as HTMLElement;
+              onOpen(project.slug, img);
+            }}
+          >
+            Read the case study <ArrowRight size={18} aria-hidden="true" />
+          </button>
+          <a className="link-quiet" href={project.live} target="_blank" rel="noopener">
+            Open the live app <ArrowUpRight size={16} aria-hidden="true" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Work({ onOpen }: { onOpen: (slug: string, from: HTMLElement) => void }) {
-  const [featured, ...rest] = projects;
+  const live = projects.filter((p) => p.status === "live");
+  const pending = projects.filter((p) => p.status !== "live");
   return (
     <section className="work" id="work" aria-labelledby="work-title">
       <div className="section-head">
@@ -82,35 +129,11 @@ export default function Work({ onOpen }: { onOpen: (slug: string, from: HTMLElem
         </p>
       </div>
 
-      <article className="project project-featured">
-        <Stack project={featured} onOpen={onOpen} />
-        <div className="project-copy">
-          <p className="project-status is-live">
-            <span className="dot" aria-hidden="true" /> Live
-          </p>
-          <h3>{featured.title}</h3>
-          <p className="project-line">{featured.oneLiner}</p>
-          {featured.proof && <p className="project-proof">{featured.proof}</p>}
-          <ul className="tags" aria-label="Topics">
-            {featured.tags.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-          <div className="project-actions">
-            <button className="btn btn-light" onClick={(e) => {
-              const img = (e.currentTarget.closest(".project") as HTMLElement).querySelector(".sheet-0 img") as HTMLElement;
-              onOpen(featured.slug, img);
-            }}>
-              Read the case study <ArrowRight size={18} aria-hidden="true" />
-            </button>
-            <a className="link-quiet" href={featured.live} target="_blank" rel="noopener">
-              Open the live app <ArrowUpRight size={16} aria-hidden="true" />
-            <span className="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-      </article>
+      {live.map((p, i) => (
+        <LiveProject key={p.slug} project={p} featured={i === 0} flip={i % 2 === 1} onOpen={onOpen} />
+      ))}
 
-      {rest.map((p) => (
+      {pending.map((p) => (
         <article className="project project-pending" key={p.slug}>
           <PendingStack />
           <div className="project-copy">

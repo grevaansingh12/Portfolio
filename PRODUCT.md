@@ -54,6 +54,7 @@ References: Yujin's Framer portfolio (stacked 3D photo cards, sky-blue footer wi
 
 ## Evidence on Hand
 - Live app with real screenshots: Breach Cost Forecast (`public/img/bcc-*.webp`), its repo and case-study notes (project doc `claude/app-09-breach-cost-forecast.md`).
+- Live app with real screenshots: Risk Register + Heat Map (`public/img/rr-*.webp`), its repo and case-study notes (project doc `claude/app-05-risk-register.md`).
 - Headshot supplied by Grevaan (`public/img/headshot*.jpg`).
 - Résumé and LinkedIn facts (project files). A public résumé copy with the phone number removed: `public/Grevaan-Singh-Resume.pdf`.
 - Leadership event photos supplied by Grevaan (`public/img/leadership/*.webp`, metadata stripped): club presentation (President), club members beside a Cynomi banner (Cyber Analyst), Delta Sigma Pi info session (SVP), and the top-left panel of the networking collage with the host's watermark removed (Grant Thornton Empower).
@@ -64,5 +65,6 @@ References: Yujin's Framer portfolio (stacked 3D photo cards, sky-blue footer wi
 
 ## Content inventory (current)
 - Live: App #9 Breach Cost Forecast (https://grevaansingh12.github.io/Breach-Cost-Calculator/, repo grevaansingh12/Breach-Cost-Calculator)
+- Live: App #5 Risk Register + Heat Map (https://grevaansingh12.github.io/Risk-Register-Heat-Map/, repo grevaansingh12/Risk-Register-Heat-Map), added 2026-11-28
 - In progress: App #1 KEV Patch Prioritizer (Lovable)
 - Supporting: résumé, LinkedIn, Bentley Cybersecurity Club (President; previously Cyber Analyst), Delta Sigma Pi (SVP), BAE Systems ICE finance internship, La Hacienda Del Rio, JRBA Services.

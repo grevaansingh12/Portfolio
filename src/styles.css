@@ -495,6 +495,9 @@ h2[tabindex="-1"]:focus-visible {
   grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.5fr);
   margin-top: 20vh;
 }
+.project-live {
+  margin-top: 22vh;
+}
 .project-pending .project-copy h3 {
   font-size: clamp(1.75rem, 2.6vw, 2rem);
 }
@@ -1322,7 +1325,7 @@ h2[tabindex="-1"]:focus-visible {
 }
 /* Microprint is ornament, drawn as generated content so it never reads as body text. */
 .work-paper-micro::before {
-  content: "GREVAANSINGH·WORKPAPER·BREACHCOSTFORECAST·GREVAANSINGH·WORKPAPER·BREACHCOSTFORECAST·GREVAANSINGH·WORKPAPER·BREACHCOSTFORECAST·";
+  content: attr(data-micro);
 }
 .case-wrap {
   max-width: 1120px;
@@ -1654,6 +1657,20 @@ h2[tabindex="-1"]:focus-visible {
   .project-featured .stack {
     width: 90%;
     margin-left: 10%;
+  }
+  /* Alternate projects mirror the layout: copy left, screenshots right, sheets fanning the other way. */
+  .project-flip {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  }
+  .project-flip .project-copy {
+    order: 1;
+  }
+  .project-flip .stack {
+    order: 2;
+    width: 90%;
+  }
+  .project-flip .stack-sheet {
+    transform: rotateX(calc(10deg + var(--ty))) rotateY(calc(14deg + var(--tx))) translate3d(calc(var(--x, 0%) * -1), var(--y, 0), var(--z, 0)) rotateZ(calc(var(--rz, 0deg) * -1));
   }
 }
 

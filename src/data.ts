@@ -49,6 +49,31 @@ export const projects: Project[] = [
     repo: "https://github.com/grevaansingh12/Breach-Cost-Calculator",
   },
   {
+    slug: "risk-register",
+    title: "Risk Register + Heat Map",
+    status: "live",
+    oneLiner:
+      "A cyber risk register for the same fintech: every risk scored before and after controls, priced in dollars, and held to the board's risk appetite.",
+    tags: ["GRC", "Risk management", "NIST CSF 2.0"],
+    proof: "Controls cut expected loss from $17.6M to $5.9M a year, yet five risks still sit above appetite, and one has no decision.",
+    shots: [
+      {
+        src: "img/rr-top.webp",
+        alt: "Risk Register: a 5×5 heat map with red-pencil arrows from each risk's score before controls to its score now, beside the risks above appetite",
+      },
+      {
+        src: "img/rr-editor.webp",
+        alt: "Risk Register: a risk's likelihood and impact before controls, now and at target, with its expected loss per year in dollars",
+      },
+      {
+        src: "img/rr-report.webp",
+        alt: "Risk Register: the one-page risk committee report",
+      },
+    ],
+    live: "https://grevaansingh12.github.io/Risk-Register-Heat-Map/",
+    repo: "https://github.com/grevaansingh12/Risk-Register-Heat-Map",
+  },
+  {
     slug: "kev-patch-prioritizer",
     title: "KEV Patch Prioritizer",
     status: "in-progress",
