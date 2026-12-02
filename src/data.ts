@@ -76,11 +76,27 @@ export const projects: Project[] = [
   {
     slug: "kev-patch-prioritizer",
     title: "KEV Patch Prioritizer",
-    status: "in-progress",
+    status: "live",
     oneLiner:
       "Which vulnerabilities to patch first, combining CISA's list of flaws attackers are actively exploiting (KEV) with FIRST.org's odds of exploitation (EPSS).",
-    tags: ["Vulnerability management", "SOC"],
-    shots: [],
+    tags: ["Vulnerability management", "SOC", "Live data"],
+    proof: "357 of CISA's 1,810 exploited flaws rank Critical. Each score breaks down into the points behind it, ready to paste into a remediation ticket.",
+    shots: [
+      {
+        src: "img/kev-top.webp",
+        alt: "KEV Patch Prioritizer: CISA's 1,810 actively exploited vulnerabilities, each with a 0 to 100 priority score and tier, above search and filters",
+      },
+      {
+        src: "img/kev-drawer.webp",
+        alt: "KEV Patch Prioritizer: the Log4j vulnerability's detail drawer, breaking its score of 80 into exploit likelihood and ransomware points",
+      },
+      {
+        src: "img/kev-about.webp",
+        alt: "KEV Patch Prioritizer: the methodology page, with the scoring formula and a live worked example for the top-ranked vulnerability",
+      },
+    ],
+    live: "https://kev-patch-prioritizer.lovable.app",
+    repo: "https://github.com/grevaansingh12/KEV-Patch-Prioritizer",
   },
 ];
 

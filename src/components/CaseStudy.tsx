@@ -270,6 +270,141 @@ function RegisterBody({ p }: { p: Project }) {
   );
 }
 
+const kevRows = [
+  ["Critical (score 70 or more)", "357"],
+  ["High (50 to 69)", "108"],
+  ["Medium or low (under 50)", "1,345"],
+  ["Known use in ransomware campaigns", "362"],
+];
+
+function KevBody({ p }: { p: Project }) {
+  return (
+    <>
+      <section>
+        <h2>The question</h2>
+        <div>
+          <p>
+            A vulnerability team never runs out of things to patch. CISA's Known Exploited Vulnerabilities catalog (KEV)
+            narrows the list to flaws attackers are already using, but it still holds more than 1,800 of them. This app
+            answers the next question: of those, which go first, and can the analyst explain why in one sentence?
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>The data</h2>
+        <div>
+          <p>
+            Two free public sources, pulled live. CISA's KEV feed gives each flaw's vendor, product, the date it was
+            added, CISA's required action and due date, and whether it has been used in ransomware campaigns. FIRST.org's
+            Exploit Prediction Scoring System (EPSS) adds the estimated chance of exploitation in the next 30 days and
+            where that ranks against every other known vulnerability. The app refreshes itself when its copy is more than
+            a day old. The figures below are from the December 2, 2026 pull, CISA catalog version 2026.11.30.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <div>
+          <p>Each vulnerability gets a priority score from 0 to 100, built from three factors and nothing hidden:</p>
+          <ul className="case-list">
+            <li>Exploit likelihood, up to 50 points: the EPSS percentile times 50. A missing EPSS score adds nothing and is labeled, so it never reads as "safe".</li>
+            <li>Ransomware, 30 points, when CISA reports use in ransomware campaigns.</li>
+            <li>Recency, up to 20 points: 20 if added to KEV in the last 30 days, 10 if in the last 90.</li>
+            <li>Tiers: Critical at 70 or more, High from 50, Medium from 30, Low below that.</li>
+          </ul>
+          <p>
+            KEV alone says a flaw is being exploited; CVSS, the common severity score, says how bad it could be; EPSS
+            estimates how likely exploitation is. The score leaves CVSS out on purpose: every entry here is already
+            exploited, so likelihood and ransomware use separate them better than worst-case severity does.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>What it found</h2>
+        <div>
+          <p>Across all 1,810 entries:</p>
+          <table className="case-table">
+            <caption className="sr-only">KEV catalog entries by priority tier, December 2, 2026</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tier</th>
+                <th scope="col">Vulnerabilities</th>
+              </tr>
+            </thead>
+            <tbody>
+              {kevRows.map(([m, a]) => (
+                <tr key={m}>
+                  <th scope="row">{m}</th>
+                  <td>{a}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>
+            The top of the list is a Synology DiskStation flaw (CVE-2024-10441) at 94 out of 100: ransomware use, an EPSS
+            percentile of 88% and added only 14 days earlier, with CISA's due date already passed. It outranks Log4j, which
+            scores 80: Log4j has the highest possible exploit likelihood and known ransomware use, but it has been on the
+            list since 2021, and most teams patched it long ago. The scoring rewards what is new and still open.
+          </p>
+        </div>
+      </section>
+
+      <figure className="case-figure">
+        <img src={p.shots[1].src} alt={p.shots[1].alt} loading="lazy" width={1440} height={900} />
+        <figcaption>Every score opens into the points behind it, in plain English, and a Copy ticket button turns it into a ready-to-paste remediation ticket.</figcaption>
+      </figure>
+
+      <section>
+        <h2>Built to be trusted</h2>
+        <div>
+          <p>
+            Calls to CISA and FIRST happen only on the server, at fixed addresses. The public can read the database but
+            not write to it. Only the server's sync job writes, and a database lock limits it to one run an hour, so the
+            Refresh button can't be used to flood the sources. Incoming feed data is validated (CVE format, dates, score
+            ranges) and shown as plain text, with only valid HTTPS links made clickable. No accounts and no personal
+            data. Automated tests cover the tier boundaries, due dates, filters and ticket text.
+          </p>
+        </div>
+      </section>
+
+      <figure className="case-figure">
+        <img src={p.shots[2].src} alt={p.shots[2].alt} loading="lazy" width={1440} height={900} />
+        <figcaption>The methodology page shows the formula and works it through on whichever vulnerability is ranked first that day.</figcaption>
+      </figure>
+
+      <section>
+        <h2>Limitations and next steps</h2>
+        <div>
+          <ul className="case-list">
+            <li>Ransomware use carries a lot of weight. A flaw without it can reach Critical only if it is brand new and at the very top of EPSS, so Critical is close to "ransomware-linked and likely". That is a deliberate choice, and one a real team should argue about.</li>
+            <li>357 Critical entries is still more than any team patches in a week. The score ranks the catalog, not your network: it doesn't know which of these products you run.</li>
+            <li>EPSS is a model's estimate, and CISA's due dates bind U.S. federal agencies only; everyone else uses them as a benchmark.</li>
+          </ul>
+          <p>
+            Next, a "My Stack" view that matches the catalog against the products a company actually runs, then charts
+            and a one-page patch brief for a manager.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>What it shows</h2>
+        <div>
+          <p>
+            The core of a vulnerability management or SOC analyst's week: taking a feed too long to act on, ranking it
+            with a method someone else can check, and handing off a fix with the reasoning attached. Choosing and
+            defending the weights is the same judgment call as any risk model, the kind I worked with on BAE Systems'
+            Independent Cost Evaluation team.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
 const CASES: Record<string, Case> = {
   "breach-cost-forecast": {
     lede: "A cyber-risk calculator that tells a CFO, in plain English and in dollars, what a breach could cost this year and which security controls are worth paying for.",
@@ -294,6 +429,18 @@ const CASES: Record<string, Case> = {
       ["How it was built", "Built with Claude; scoring model, sample risks and findings checked by me"],
     ],
     body: (p) => <RegisterBody p={p} />,
+  },
+  "kev-patch-prioritizer": {
+    lede: "A live vulnerability triage tool that ranks every flaw on CISA's actively-exploited list by what to patch first, and explains each rank in a sentence an analyst can paste into a ticket.",
+    paper: [
+      ["Prepared by", "Grevaan Singh"],
+      ["Date", "December 2026"],
+      ["Data", "CISA KEV catalog (live) and FIRST.org EPSS scores (live)"],
+      ["Method", "0–100 priority score: EPSS percentile × 50 + ransomware 30 + recency up to 20"],
+      ["Basis", "CISA BOD 22-01 due dates as a benchmark; figures from the December 2, 2026 pull"],
+      ["How it was built", "Built in Lovable from my prompts; scoring model and code reviewed with Claude"],
+    ],
+    body: (p) => <KevBody p={p} />,
   },
 };
 

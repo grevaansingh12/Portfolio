@@ -16,7 +16,8 @@ Personal portfolio for Grevaan Singh (Finance & Technology, Bentley University, 
 | Project | Status | Links |
 |---|---|---|
 | Breach Cost Forecast: FAIR-style Monte Carlo cyber-risk calculator | Live | [App](https://grevaansingh12.github.io/Breach-Cost-Calculator/) · [Repo](https://github.com/grevaansingh12/Breach-Cost-Calculator) |
-| KEV Patch Prioritizer: CISA KEV + FIRST EPSS patch ranking | In progress | |
+| Risk Register + Heat Map: inherent → residual → target scoring, priced in dollars, held to risk appetite | Live | [App](https://grevaansingh12.github.io/Risk-Register-Heat-Map/) · [Repo](https://github.com/grevaansingh12/Risk-Register-Heat-Map) |
+| KEV Patch Prioritizer: CISA KEV + FIRST EPSS patch ranking, live data | Live | [App](https://kev-patch-prioritizer.lovable.app) · [Repo](https://github.com/grevaansingh12/KEV-Patch-Prioritizer) |
 
 ## Built with
 
